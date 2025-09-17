@@ -1,27 +1,16 @@
-#!/usr/bin/env python3
-"""
-Main Python script - your starting point for development.
-"""
-
-
-# def main():
-#     """
-#     Main function - add your code here.
-#     """
-#     print("Hello! Your Python project is ready to go.")
-#     print("You can start adding your code here.")
-    
-    # Example: Basic user input
-    # name = input("What's your name? ")
-    # print(f"Nice to meet you, {name}!")
-    
-    # Add your code below this line
-    # pass
-
-
-# if __name__ == "__main__":
-    # main()
-
 from sympy import *
 
-k, T, C, L = 
+k, T, C, L = symbols('k T C L')
+#1 способ
+C_ost=100000
+Am_lst=[]
+C_ost_lst=[]
+
+for i in range(5):
+  Am = (C-L)/T
+  C_ost -= Am.subs({C:100000, T:5, L:0})
+  Am_lst.append(round(Am.subs({C:100000, T:5, L:0}),2))
+  C_ost_lst.append(round(C_ost,2))
+    
+print('Am_lst =', Am_lst)
+print('C_ost_lst =', C_ost_lst)
